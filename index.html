@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kelas Kece</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; transition: background 0.5s, color 0.5s; }
+
+    body {
+      background: linear-gradient(135deg, #1e1e2f, #3a3a6a);
+      color: white;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+
+    /* 🌗 Light Mode */
+    body.light { background: linear-gradient(135deg, #ffffff, #e3e3f3); color: #222; }
+    body.light header { background: rgba(0,0,0,0.05); }
+    body.light nav a { color: #ff7b00; }
+    body.light nav a:hover { color: #ffbb33; }
+    body.light .card { background: rgba(0,0,0,0.05); }
+    body.light footer { background: rgba(0,0,0,0.05); color: #555; }
+
+    /* Header */
+    header {
+      background: rgba(255,255,255,0.1);
+      backdrop-filter: blur(10px);
+      padding: 20px 50px;
+      text-align: center;
+      position: relative;
+    }
+    header h1 { font-size: 2rem; text-transform: uppercase; }
+    nav { margin-top: 10px; display: flex; justify-content: center; gap: 20px; }
+    nav a { color: #ffb347; text-decoration: none; font-weight: 600; transition: 0.3s; }
+    nav a:hover { color: #ffcc70; transform: scale(1.1); }
+
+    .hero { text-align: center; padding: 80px 20px; }
+    .hero h2 {
+      font-size: 2.5rem;
+      background: linear-gradient(90deg, #ffb347, #ffcc70);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero p { margin-top: 10px; color: #ddd; max-width: 600px; margin-inline: auto; }
+    .btn { margin-top: 25px; padding: 12px 25px; border: none;
+      background: linear-gradient(90deg, #ffb347, #ffcc70);
+      color: #222; font-weight: bold; border-radius: 25px; cursor: pointer;
+      transition: 0.3s; }
+    .btn:hover { transform: scale(1.05); background: linear-gradient(90deg, #ffcc70, #ffb347); }
+
+    /* Struktur */
+    .struktur { padding: 80px 20px; text-align: center; background: rgba(255,255,255,0.05); }
+    .struktur h2 { font-size: 2rem; margin-bottom: 40px; color: #ffcc70; }
+    .struktur-container {
+      display: flex; justify-content: center; flex-wrap: wrap; gap: 30px;
+    }
+    .card {
+      background: rgba(255,255,255,0.1);
+      border-radius: 15px;
+      padding: 20px;
+      width: 180px;
+      cursor: pointer;
+      transition: 0.4s;
+    }
+    .card:hover { transform: scale(1.08); box-shadow: 0 0 20px rgba(255,204,112,0.5); }
+    .card img {
+      width: 80px; height: 80px; border-radius: 50%;
+      border: 3px solid #ffcc70; object-fit: cover;
+    }
+    .card h3 { color: #ffb347; margin-top: 10px; }
+    .card p { font-size: 0.9rem; color: #ddd; }
+
+    footer { text-align: center; padding: 20px; background: rgba(255,255,255,0.05); color: #bbb; }
+
+    /* Tombol musik & mode */
+    .music-btn, .mode-btn {
+      position: fixed; bottom: 20px; width: 55px; height: 55px; font-size: 22px;
+      border: none; border-radius: 50%;
+      background: linear-gradient(90deg, #ffb347, #ffcc70);
+      box-shadow: 0 0 15px rgba(255,204,112,0.5);
+      cursor: pointer; transition: 0.3s; z-index: 10000; color: #222;
+    }
+    .music-btn:hover, .mode-btn:hover { transform: scale(1.1); }
+    .music-btn { right: 20px; }
+    .mode-btn { right: 90px; }
+
+    /* 🌟 Bintang */
+    canvas#stars { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; }
+
+    /* 📱 Popup Profil */
+    .popup {
+      position: fixed;
+      bottom: -100%;
+      left: 0;
+      width: 100%;
+      background: rgba(30,30,47,0.98);
+      border-radius: 20px 20px 0 0;
+      padding: 30px;
+      color: #fff;
+      box-shadow: 0 -4px 25px rgba(0,0,0,0.5);
+      transition: bottom 0.5s ease-in-out;
+      z-index: 2000;
+      text-align: center;
+    }
+    .popup.active { bottom: 0; }
+    .popup img {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      border: 4px solid #ffcc70;
+      object-fit: cover;
+      margin-bottom: 10px;
+    }
+    .popup h3 { color: #ffb347; font-size: 1.5rem; }
+    .popup p { color: #ccc; margin: 5px 0; }
+    .close-btn {
+      position: absolute;
+      top: 10px; right: 20px;
+      background: none; border: none; font-size: 28px;
+      color: #ffcc70; cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="stars"></canvas>
+
+  <header>
+    <h1>Kelas X11 Ips</h1>
+    <nav>
+      <a href="#home">Beranda</a>
+      <a href="#struktur">Struktur</a>
+      <a href="#kontak">Kontak</a>
+    </nav>
+  </header>
+
+  <section class="hero" id="home">
+    <h2>Selamat Datang di Website Kelas X11 Ips</h2>
+    <p>Website ini dibuat oleh siswa-siswi keren yang penuh semangat dan kreativitas.</p>
+    <button class="btn">Lihat Lebih Banyak</button>
+  </section>
+
+<section class="struktur" id="struktur">
+  <h2>Struktur Organisasi</h2>
+  <div class="struktur-tree">
+    <!-- Ketua -->
+    <div class="level ketua">
+      <div class="card" data-nama="Rizky Pratama" data-jabatan="Ketua" data-foto="https://source.unsplash.com/100x100/?leader,boy" data-deskripsi="Pemimpin yang tegas dan inspiratif.">
+        <img src="https://source.unsplash.com/100x100/?leader,boy">
+        <h3>Ketua</h3>
+        <p>Muladi</p>
+      </div>
+    </div>
+
+    <!-- Garis dari Ketua ke Wakil -->
+    <div class="connector vertical"></div>
+
+    <!-- Wakil -->
+    <div class="level wakil">
+      <div class="card" data-nama="Salsabila Putri" data-jabatan="Wakil Ketua" data-foto="https://source.unsplash.com/100x100/?student,girl" data-deskripsi="Selalu membantu dan mendukung tim.">
+        <img src="https://source.unsplash.com/100x100/?student,girl">
+        <h3>Wakil Ketua</h3>
+        <p>Denai</p>
+      </div>
+    </div>
+
+    <!-- Garis dari Wakil ke Sekretaris & Bendahara -->
+    <div class="connector vertical"></div>
+
+    <!-- Sekretaris & Bendahara -->
+    <div class="level duo">
+      <div class="card" data-nama="Andika Ramadhan" data-jabatan="Sekretaris" data-foto="https://source.unsplash.com/100x100/?office,boy" data-deskripsi="Tertib dan detail dalam setiap catatan.">
+        <img src="https://source.unsplash.com/100x100/?office,boy">
+        <h3>Sekretaris</h3>
+        <p>Iksan Maulana</p>
+      </div>
+      <div class="card" data-nama="Nurul Aini" data-jabatan="Bendahara" data-foto="https://source.unsplash.com/100x100/?money,girl" data-deskripsi="Ahli keuangan yang teliti dan jujur.">
+        <img src="https://source.unsplash.com/100x100/?money,girl">
+        <h3>Bendahara</h3>
+        <p>Ragil Ardiansyah</p>
+      </div>
+    </div>
+
+    <!-- Garis ke Tim Lain -->
+    <div class="connector vertical"></div>
+
+    <!-- Tim Lain -->
+    <div class="level tim">
+      <div class="card" data-nama="Farhan & Tim" data-jabatan="Tim Lain" data-foto="https://source.unsplash.com/100x100/?team,group" data-deskripsi="Tim kreatif yang menjaga semangat kelas.">
+        <img src="https://source.unsplash.com/100x100/?team,group">
+        <h3>Keamanan</h3>
+        <p>Syarif Hidayat</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+  <footer>© 2025 Kelas X11 Ips | Dibuat dengan ❤️ oleh Tim Kreatif</footer>
+
+  <!-- 📱 Popup Profil -->
+  <div id="popup" class="popup">
+    <button class="close-btn">×</button>
+    <img id="popupFoto" src="">
+    <h3 id="popupNama"></h3>
+    <p id="popupJabatan"></p>
+    <p id="popupDeskripsi"></p>
+  </div>
+
+  <!-- Tombol Musik & Mode -->
+  <button id="musicBtn" class="music-btn">🎵</button>
+  <button id="modeBtn" class="mode-btn">🌙</button>
+
+  <script>
+    // 🌟 Animasi Bintang
+    const canvas = document.getElementById('stars');
+    const ctx = canvas.getContext('2d');
+    let stars = [], w, h;
+    function resize() {
+      w = canvas.width = window.innerWidth;
+      h = canvas.height = window.innerHeight;
+      stars = Array.from({ length: 100 }, () => ({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        r: Math.random() * 2,
+        s: Math.random() * 1 + 0.2
+      }));
+    }
+    function draw() {
+      ctx.clearRect(0, 0, w, h);
+      ctx.fillStyle = 'white';
+      stars.forEach(star => {
+        ctx.beginPath();
+        ctx.arc(star.x, star.y, star.r, 0, Math.PI * 2);
+        ctx.fill();
+        star.y += star.s;
+        if (star.y > h) { star.y = 0; star.x = Math.random() * w; }
+      });
+      requestAnimationFrame(draw);
+    }
+    resize(); draw(); window.addEventListener('resize', resize);
+
+    // 🌗 Mode
+    document.getElementById('modeBtn').addEventListener('click', e => {
+      document.body.classList.toggle('light');
+      e.target.textContent = document.body.classList.contains('light') ? '☀️' : '🌙';
+    });
+
+    // 🎵 Musik
+    const bgMusic = new Audio('https://cdn.pixabay.com/download/audio/2022/03/15/audio_7d6a4db1f8.mp3?filename=calm-vlog-112191.mp3');
+    bgMusic.loop = true;
+    const musicBtn = document.getElementById('musicBtn');
+    let isPlaying = false;
+    musicBtn.addEventListener('click', () => {
+      if (isPlaying) { bgMusic.pause(); musicBtn.textContent = '🔇'; }
+      else { bgMusic.play(); musicBtn.textContent = '🎵'; }
+      isPlaying = !isPlaying;
+    });
+
+    // 📱 Popup Profil
+    const popup = document.getElementById('popup');
+    const popupFoto = document.getElementById('popupFoto');
+    const popupNama = document.getElementById('popupNama');
+    const popupJabatan = document.getElementById('popupJabatan');
+    const popupDeskripsi = document.getElementById('popupDeskripsi');
+    const closeBtn = document.querySelector('.close-btn');
+
+    document.querySelectorAll('.card').forEach(card => {
+      card.addEventListener('click', () => {
+        popupFoto.src = card.dataset.foto;
+        popupNama.textContent = card.dataset.nama;
+        popupJabatan.textContent = card.dataset.jabatan;
+        popupDeskripsi.textContent = card.dataset.deskripsi;
+        popup.classList.add('active');
+      });
+    });
+
+    closeBtn.addEventListener('click', () => popup.classList.remove('active'));
+  </script>
+</body>
+</html>

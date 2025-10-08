@@ -1,0 +1,58 @@
+/* 🌳 Struktur Tree Layout */
+.struktur-tree {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  gap: 30px;
+}
+
+.level {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 60px;
+  position: relative;
+}
+
+.connector {
+  width: 2px;
+  background: rgba(255,255,255,0.3);
+}
+
+.connector.vertical {
+  height: 40px;
+}
+
+.level.duo::before {
+  content: '';
+  position: absolute;
+  top: -25px;
+  left: 20%;
+  width: 60%;
+  height: 2px;
+  background: rgba(255,255,255,0.3);
+}
+
+.card {
+  position: relative;
+  background: rgba(255,255,255,0.1);
+  border-radius: 15px;
+  padding: 20px;
+  width: 180px;
+  text-align: center;
+  cursor: pointer;
+  transition: 0.4s;
+}
+.card:hover {
+  transform: scale(1.08);
+  box-shadow: 0 0 20px rgba(255,204,112,0.5);
+}
+.card img {
+  width: 80px; height: 80px;
+  border-radius: 50%;
+  border: 3px solid #ffcc70;
+  object-fit: cover;
+}
+.card h3 { color: #ffb347; margin-top: 10px; }
+.card p { font-size: 0.9rem; color: #ddd; }
